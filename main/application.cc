@@ -815,7 +815,7 @@ void Application::DismissAlert() {
         display->SetChatMessage("system", "");
     }
     Schedule([this]() {
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    vTaskDelay(pdMS_TO_TICKS(7000));
     if (GetDeviceState() == kDeviceStateIdle) {
         ToggleChatState();
     }
