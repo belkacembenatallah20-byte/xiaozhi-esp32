@@ -822,7 +822,7 @@ void Application::DismissAlert() {
 }
 
 
-}
+
 
 void Application::ToggleChatState() { xEventGroupSetBits(event_group_, MAIN_EVENT_TOGGLE_CHAT); }
 
