@@ -612,6 +612,13 @@ void Application::InitializeProtocol() {
             auto display = Board::GetInstance().GetDisplay();
             display->SetChatMessage("system", "");
             SetDeviceState(kDeviceStateIdle);
+            Schedule([this]() {
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    if (GetDeviceState() == kDeviceStateIdle) {
+        ToggleChatState();
+    }
+});
+
         });
     });
 
@@ -807,6 +814,13 @@ void Application::DismissAlert() {
         display->SetEmotion("neutral");
         display->SetChatMessage("system", "");
     }
+    Schedule([this]() {
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    if (GetDeviceState() == kDeviceStateIdle) {
+        ToggleChatState();
+    }
+});
+
 }
 
 void Application::ToggleChatState() { xEventGroupSetBits(event_group_, MAIN_EVENT_TOGGLE_CHAT); }
